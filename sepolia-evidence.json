@@ -1,0 +1,66 @@
+{
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "source": "Live read-only RPC checks on GitHub Actions",
+  "explorerUrl": "https://sepolia.etherscan.io/tx/0x0a41027fbb6cbff4f50de18f7a61e3e90e0441f92430e29616b69809ce6e128c",
+  "blockUrl": "https://sepolia.etherscan.io/block/10049383",
+  "transaction": {
+    "hash": "0x0a41027fbb6cbff4f50de18f7a61e3e90e0441f92430e29616b69809ce6e128c",
+    "from": "0x159ca92b12f67e5676d82c238f4906692618a555",
+    "to": "0xc3b5be6ca6384bef8a09f9c4b4b87187006e96e6",
+    "requestedWei": "50000000000000000",
+    "senderExecutionFeeWei": "76567457253000",
+    "block": 10049383,
+    "blockHash": "0xcfaca71f1c3fd86ccf6875b503b6032cd835795b7d19b3b887f9b35a8d957418",
+    "receiptStatus": "0x1",
+    "status": "Finalized"
+  },
+  "observations": [
+    {
+      "provider": "Tenderly",
+      "endpoint": "https://sepolia.gateway.tenderly.co",
+      "workflowRun": "https://github.com/vedantpatel-04/Ethertrail/actions/runs/52503153095",
+      "verifiedAtUtc": "2026-12-29T10:41:12.739Z",
+      "head": 12436122,
+      "rpcBalanceWeiAtBlock": "467698177574554114",
+      "sqliteBalanceWeiAtBlock": "467698177574554114",
+      "matchingRows": {
+        "before": 1,
+        "reopened": 1,
+        "resynced": 1,
+        "repeated": 1
+      },
+      "coldOpenRequests": 0,
+      "verifiedAfterSync": true,
+      "rpcRequests": 37,
+      "lookupMs": 401.53,
+      "openMs": 0.44,
+      "syncMs": 73.74,
+      "repeatLookupMs": 62.36,
+      "elapsedMs": 1013.05
+    },
+    {
+      "provider": "dRPC",
+      "endpoint": "https://sepolia.drpc.org",
+      "workflowRun": "https://github.com/vedantpatel-04/Ethertrail/actions/runs/52503205076",
+      "verifiedAtUtc": "2026-12-29T10:41:36.055Z",
+      "head": 12436124,
+      "rpcBalanceWeiAtBlock": "467698177574554114",
+      "sqliteBalanceWeiAtBlock": "467698177574554114",
+      "matchingRows": {
+        "before": 1,
+        "reopened": 1,
+        "resynced": 1,
+        "repeated": 1
+      },
+      "coldOpenRequests": 0,
+      "verifiedAfterSync": true,
+      "rpcRequests": 37,
+      "lookupMs": 497.79,
+      "openMs": 0.56,
+      "syncMs": 345.36,
+      "repeatLookupMs": 156.42,
+      "elapsedMs": 1698.38
+    }
+  ]
+}

@@ -17,7 +17,7 @@ Use read-only queries for chain 11155111 and a disposable SQLite file. Never con
 ```sh
 node --test
 node --test --test-reporter=spec tests/verification.test.js
-node scripts/check-sepolia.mjs 0xC3B5Be6Ca6384beF8A09F9C4B4B87187006e96E6 0x0a41027fbb6cbff4f50de18f7a61e3e90e0441f92430e29616b69809ce6e128c
+SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co node scripts/check-sepolia.mjs --reference
 ```
 
-The first two commands run offline. The final command needs a Sepolia endpoint that serves historical balances. The checker deletes only its temporary database directory. A positive result applies to this address, hash, block and provider. See [the verification record](RESEARCH.md) for the measured results.
+The first two commands run offline. The final command needs a Sepolia endpoint that serves historical balances. The checker deletes only its temporary database directory. A positive result applies to this address, hash, block and provider. See [the live observations](sepolia-evidence.json), [PowerShell instructions](README.md#repeat-the-read-only-check) and [separate offline fixtures](RESEARCH.md#offline-fixtures-from-28-december-2026).
