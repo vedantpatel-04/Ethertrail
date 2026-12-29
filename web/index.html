@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7fb">
+<title>Ethertrail · Wallet monitor</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><img src="/logo.svg" alt="" width="34" height="34">Ethertrail</div>
+    <div class="tools">
+      <div class="chain"><span data-icon="eth"></span>Sepolia<span class="testnet"> testnet</span></div>
+      <button id="watchlist" aria-label="Watchlist" title="Watchlist"><span data-icon="wallet"></span><span class="navLabel">Watchlist</span><span id="savedCount" hidden></span></button>
+      <button class="icon" id="theme" aria-label="Switch to dark theme" title="Switch theme" data-icon="moon"></button>
+      <button class="primary" id="watch" aria-label="Watch address" title="Watch address"><span data-icon="plus"></span><span>Watch address</span></button>
+      <button class="primary" id="connect" hidden>Connect wallet</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div class="title"><h1 id="walletName">Wallet overview</h1><span class="badge" id="mode"></span></div>
+    <div class="walletActions">
+      <button class="secondary" id="action"></button>
+      <button class="primary" id="sendEth" hidden>Send test ETH</button>
+    </div>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <div id="submissionQueue" class="panel" aria-live="polite" hidden></div>
+  <div class="summary">
+    <section class="balance panel" aria-label="Wallet balance">
+      <div class="amountTitle"><span id="balanceLabel">Wallet balance</span><button class="icon" id="privacy" title="Hide amounts" aria-label="Hide amounts" data-icon="eye"></button></div>
+      <div class="amount"><strong id="balance">—</strong> <span>ETH</span></div>
+      <button class="address" id="address" title="Copy address"><span class="avatar" id="avatar"></span><span id="wallet"></span><span data-icon="copy"></span></button>
+    </section>
+    <section class="network panel">
+      <div class="netTitle"><h2>Network status</h2><span id="health" class="pill"></span></div>
+      <div class="metric"><span><span data-icon="box"></span>Latest block</span><strong id="latest">—</strong></div>
+      <div class="metric"><span><span data-icon="shield"></span>Finalized block</span><strong id="final">—</strong></div>
+      <div class="sync"><span data-icon="sync"></span><span id="sync"></span><button id="refresh" class="textBtn" hidden>Retry</button></div>
+    </section>
+  </div>
+  <section class="panel activity">
+    <div class="activityHead">
+      <div class="title"><h2>Activity</h2><span id="count"></span><button id="alerts" class="icon" data-icon="bell" aria-label="Activity alerts" title="Activity alerts"></button></div>
+      <div class="controls">
+        <div class="tabs" role="group" aria-label="Filter transfers">
+          <button aria-pressed="true" data-type="All">All</button>
+          <button aria-pressed="false" data-type="Received">Received</button>
+          <button aria-pressed="false" data-type="Sent">Sent</button>
+        </div>
+        <button id="search" class="icon outline" aria-label="Search transactions" title="Search transactions" aria-expanded="false" data-icon="search"></button>
+        <button id="export" class="icon outline" aria-label="Export filtered activity as CSV" title="Export CSV" data-icon="download"></button>
+      </div>
+    </div>
+    <div id="find" hidden><span data-icon="search"></span><input type="search" aria-label="Transaction search" id="query" placeholder="Search by address, transaction hash, status or block"><button class="icon" data-icon="x" id="closeFind" aria-label="Close search"></button></div>
+    <div class="columns labels" aria-hidden="true"><span>Transaction</span><span>Transaction hash</span><span>Time</span><span>Status</span><span>Amount</span><span></span></div>
+    <div id="rows"></div>
+    <div class="foot">
+      <span id="coverage"></span>
+      <div><button class="textBtn" id="more" hidden>Show more</button><button class="textBtn" id="archive" hidden>Browse archive</button><button class="textBtn" id="older" hidden>Scan earlier blocks</button></div>
+    </div>
+  </section>
+  <footer><span><span data-icon="lock"></span><span id="storage">Watch-only · Native ETH</span></span><button class="textBtn" id="about">How tracking works</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="modalHead"><h2 id="dialogTitle"></h2><button class="icon" id="dismiss" aria-label="Close" data-icon="x"></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
