@@ -10,7 +10,7 @@ const helpers = (await Promise.all(['web/heads.js','web/wallets.js','web/payment
 const source = await read('web/app.js')
 const app = source.replace(/^import .*from '.\/\w+\.js'.*$/gm,'')
   .replace(/async function api\(data\) \{[\s\S]*?\n\}/,
-    'async function api(data) { return queryWallet({address:state.address,...data},rpcClient()) }')
+    "async function api(data) { return queryWallet({address:state.address,...data},rpcClient('https://sepolia.gateway.tenderly.co')) }")
 const script = "(()=>{\n'use strict';\n"+chain+'\n'+ledger+'\n'+helpers+'\n'+app+'\n})()'
 new Script(script)
 if(/eth_sendTransaction|eth_requestAccounts|\bimport\s*\(/.test(script)) throw Error('Unexpected wallet access in standalone build')
