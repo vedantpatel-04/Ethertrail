@@ -1,8 +1,8 @@
 # Ethertrail 0.3.1
 
-Monitor native ETH on Ethereum Sepolia. Watch public addresses without a wallet, practice transfers offline, or connect MetaMask in the local app to approve test transfers. Ethertrail never asks for a private key or recovery phrase.
+Ethertrail tracks native ETH transfers on Ethereum Sepolia. The **public demo is watch-only**. It reads public addresses in the browser and offers an offline simulation. The **local Node.js monitor** stores transfers and block checkpoints in SQLite and catches up after a restart. Only the local app offers optional MetaMask approval.
 
-[Open the watch-only demo](https://vedantpatel-04.github.io/Ethertrail/) · [Live verification results](#live-sepolia-verification) · [Test workflow](https://github.com/vedantpatel-04/Ethertrail/actions/workflows/verify.yml)
+[Open the demo](https://vedantpatel-04.github.io/Ethertrail/) · [85-second walkthrough](WALKTHROUGH.md) · [Sepolia evidence](#live-sepolia-verification) · [Recovery and performance](#local-recovery-and-performance) · [CI](https://github.com/vedantpatel-04/Ethertrail/actions/workflows/verify.yml)
 
 ## Try it in a minute
 
@@ -28,6 +28,19 @@ node scripts/dev.mjs
 Open [the local dashboard](http://127.0.0.1:4178/). SQLite keeps the watchlist and transaction history when the browser closes. The monitor catches up after the server restarts.
 
 Select **Watch address** and enter a public Ethereum address and an optional name. Use **Watchlist** to switch, rename or remove wallets. Use **Track transaction** for a known pending hash. Click a row to see the timeline, confirmations and exact value. The bell shows up to 25 changes for the selected wallet in this session.
+
+## Local recovery and performance
+
+Run both checks from the repository root with Node.js 24. Each uses a deterministic, offline RPC fixture and disposable SQLite files. Your watchlist stays untouched.
+
+```sh
+node --test --test-reporter=spec tests/crash.test.js
+node scripts/benchmark.mjs
+```
+
+**Process-crash recovery.** The tests kill a child monitor immediately before and after SQLite commits. The first case reopened at block 100 with no new transfer. The second reopened at block 101 with one. Both read the last committed checkpoint before making any RPC calls. After resync and two repeat lookups, each had one transfer and the fixture balance for block 101. [Crash observations](recovery-evidence.json) · [Test procedure](VERIFICATION.md#process-crash-recovery)
+
+**Offline benchmark.** The local monitor caught up 1,200 blocks containing 4,800 transfers in **639.94 ms** median across five runs. Across 1,250 timed lookups of existing hashes, the median was **5.01 ms** and p95 was **7.27 ms**. These measurements exclude network latency and background scheduling delays. [Machine and workload](VERIFICATION.md#offline-benchmark) · [Per-run results](benchmark-evidence.json)
 
 ## Send test ETH with MetaMask
 
@@ -128,4 +141,4 @@ The activity view and filtered CSV cover the latest 500 transactions, including 
 
 This is a testnet prototype. Public endpoints can lag, throttle or reject requests. The local monitor trusts its configured RPC provider. The extension uses its own provider for estimates and submissions. Their views can differ. Watch addresses are checked for format. The local transfer flow also verifies mixed-case recipient checksums. These checks cannot verify ownership. Mainnet, token transfers and contract interactions are outside the send flow.
 
-Transaction details and CSV include the sender's execution gas fee when the receipt supplies both gas used and effective gas price. A missing fee is left blank. Existing archived rows may lack this field. All 72 automated tests run offline. Send tests use a mock extension. Live verification used only public, read-only queries.
+Transaction details and CSV include the sender's execution gas fee when the receipt supplies both gas used and effective gas price. A missing fee is left blank. Existing archived rows may lack this field. All 74 automated tests run offline. Send tests use a mock extension. Live verification used only public, read-only queries.

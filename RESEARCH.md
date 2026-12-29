@@ -77,6 +77,6 @@ The dashboard integration test uses a mock extension, local request handlers, SQ
 
 ### Replay scope
 
-The [verification procedure](VERIFICATION.md) restarts the monitor and reopens SQLite in the same Node process. Recovery from a power loss and a new transfer approved in a real extension remain untested.
+The [live verification procedure](VERIFICATION.md) reopens SQLite in the same Node process. Two additional [process-crash tests](VERIFICATION.md#process-crash-recovery) terminate a child at SQLite's commit boundary, bringing the offline suite to 74 tests. The [benchmark](VERIFICATION.md#offline-benchmark) measures local catch-up and lookup with a deterministic provider. Power loss, live latency percentiles and a new transfer approved in a real extension remain untested.
 
 The [Ethereum JSON-RPC reference](https://ethereum.org/developers/docs/apis/json-rpc/) defines height-specific balance queries and receipt statuses. The [Ethereum transaction guide](https://ethereum.org/developers/docs/transactions/) distinguishes inclusion and finality. [PublicNode](https://ethereum.publicnode.com/?sepolia=) lists the Sepolia HTTP endpoint and archive access options. [MetaMask's guide](https://docs.metamask.com/metamask-connect/evm/guides/send-transactions/) describes sending and tracking a returned hash. All approval tests here used a mock extension. No broadcast occurred.

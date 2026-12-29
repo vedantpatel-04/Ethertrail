@@ -1,0 +1,101 @@
+{
+  "startedAtUtc": "2026-12-29T17:27:45.591Z",
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "logicalCpus": 12,
+    "node": "v24.24.0",
+    "sqlite": "3.54.1",
+    "journalMode": "wal"
+  },
+  "workload": {
+    "wallets": 1,
+    "checkpointHeight": 100,
+    "head": 1300,
+    "finalized": 1294,
+    "blockCount": 1200,
+    "blocksPerPage": 6,
+    "transfersPerBlock": 4,
+    "archivedTransfers": 4800,
+    "pages": 200,
+    "catchUpWarmups": 1,
+    "catchUpSamples": 5,
+    "lookupWarmupsPerRun": 50,
+    "lookupSamplesPerRun": 250,
+    "balanceWei": "987654321234567890"
+  },
+  "methodology": {
+    "clock": "performance.now() in milliseconds, median and nearest-rank p95",
+    "catchUp": "Sequential Monitor.sync calls on a new file-backed archive per run, seeded and reopened before timing. Times omit fixture creation, background scheduling and assertions.",
+    "lookup": "Sequential Monitor.action(track) calls on existing mined hashes drawn from the latest 500 rows, including RPC validation, SQLite upsert and the returned wallet snapshot.",
+    "rpc": "In-process deterministic fixture, without network, HTTP or WebSocket overhead."
+  },
+  "catchUp": {
+    "medianMs": 639.9370000000001,
+    "p95Ms": 716.527,
+    "sampleCount": 5
+  },
+  "lookup": {
+    "medianMs": 5.007099999999582,
+    "p95Ms": 7.266099999999824,
+    "sampleCount": 1250
+  },
+  "runs": [
+    {
+      "catchUpMs": 639.9370000000001,
+      "lookup": {
+        "medianMs": 6.09355000000005,
+        "p95Ms": 7.568200000000161,
+        "sampleCount": 250
+      }
+    },
+    {
+      "catchUpMs": 643.7588000000001,
+      "lookup": {
+        "medianMs": 4.348100000000159,
+        "p95Ms": 6.047199999999975,
+        "sampleCount": 250
+      }
+    },
+    {
+      "catchUpMs": 716.527,
+      "lookup": {
+        "medianMs": 5.817500000000109,
+        "p95Ms": 7.862099999999373,
+        "sampleCount": 250
+      }
+    },
+    {
+      "catchUpMs": 551.6409999999996,
+      "lookup": {
+        "medianMs": 5.214300000000549,
+        "p95Ms": 6.489400000000387,
+        "sampleCount": 250
+      }
+    },
+    {
+      "catchUpMs": 601.5795999999991,
+      "lookup": {
+        "medianMs": 4.5374000000001615,
+        "p95Ms": 6.388499999999112,
+        "sampleCount": 250
+      }
+    }
+  ],
+  "practicalRuntime": {
+    "totalMs": 12756.1837,
+    "includesWarmupsAndAssertions": true
+  },
+  "checks": {
+    "resumedFromSavedCheckpoint": true,
+    "orderedBlockCoverage": true,
+    "receiptCoverage": true,
+    "headAndFinality": true,
+    "pinnedBalance": true,
+    "uniqueAndCompleteHistory": true,
+    "lookupMatches": true,
+    "lookupPreservesCheckpointAndHistory": true
+  }
+}

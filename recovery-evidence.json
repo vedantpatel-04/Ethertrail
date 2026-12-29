@@ -1,0 +1,51 @@
+{
+  "check": "Process-crash recovery",
+  "source": "Deterministic offline RPC fixture and disposable file-backed SQLite in WAL mode",
+  "recordedAtUtc": "2026-12-29T17:27:45.472Z",
+  "node": "v24.24.0",
+  "platform": "win32",
+  "arch": "x64",
+  "command": "node --test --test-reporter=spec tests/crash.test.js",
+  "cases": [
+    {
+      "boundary": "before-commit",
+      "signal": "SIGKILL",
+      "integrity": "ok",
+      "coldOpenRequests": 0,
+      "coldBlock": 100,
+      "coldBlockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+      "coldBalanceWei": "1000000000000000001",
+      "coldRows": 0,
+      "block": 101,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000065",
+      "balanceWei": "1050000000000000001",
+      "recoveredRows": 1,
+      "transferHash": "0x00000000000000000000000000000000000000000000000000000000000013ed",
+      "balanceBlock": 101,
+      "scannedBlocks": [
+        101
+      ],
+      "repeatedHashLookups": 2,
+      "rowsAfterReplay": 1
+    },
+    {
+      "boundary": "after-commit",
+      "signal": "SIGKILL",
+      "integrity": "ok",
+      "coldOpenRequests": 0,
+      "coldBlock": 101,
+      "coldBlockHash": "0x0000000000000000000000000000000000000000000000000000000000000065",
+      "coldBalanceWei": "1050000000000000001",
+      "coldRows": 1,
+      "block": 101,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000065",
+      "balanceWei": "1050000000000000001",
+      "recoveredRows": 1,
+      "transferHash": "0x00000000000000000000000000000000000000000000000000000000000013ed",
+      "balanceBlock": 101,
+      "scannedBlocks": [],
+      "repeatedHashLookups": 2,
+      "rowsAfterReplay": 1
+    }
+  ]
+}

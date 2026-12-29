@@ -31,7 +31,7 @@ jobs:
       - name: Prepare the watch-only demo
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: mkdir public && cp outputs/Ethertrail.html public/index.html
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           path: public
@@ -47,7 +47,7 @@ jobs:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: pages
 
   verify-sepolia:
