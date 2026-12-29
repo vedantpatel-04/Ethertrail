@@ -9,8 +9,6 @@ on:
         description: Public archive endpoint (SEPOLIA_RPC_URL secret takes priority)
         type: choice
         options:
-          - https://ethereum-sepolia.rpc.subquery.network/public
-          - https://ethereum-sepolia-rpc.publicnode.com
           - https://sepolia.gateway.tenderly.co
           - https://sepolia.drpc.org
 
@@ -31,16 +29,16 @@ jobs:
       - run: node scripts/validate-artifact.mjs
       - run: node scripts/standalone.mjs
       - name: Prepare the watch-only demo
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: mkdir public && cp outputs/Ethertrail.html public/index.html
       - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           path: public
 
   deploy:
     needs: verify
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -68,6 +66,7 @@ jobs:
           node scripts/check-sepolia.mjs --reference > sepolia.json
           cat sepolia.json
           echo '### Sepolia restart evidence' >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
           sed 's/^/    /' sepolia.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
