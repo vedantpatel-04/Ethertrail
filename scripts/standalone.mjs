@@ -1,0 +1,25 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import {Script} from 'node:vm'
+const read = path => readFile(path,'utf8')
+const image = async name => 'data:image/svg+xml;base64,'+(await readFile('web/'+name+'.svg')).toString('base64')
+const chain = (await read('server/chain.js')).replace(/^export /gm,'')
+const ledger = (await read('web/ledger.js')).replace(/^export /gm,'')
+const helpers = (await Promise.all(['web/heads.js','web/wallets.js','web/payments.js','web/checkout.js'].map(read)))
+  .join('\n').replace(/^import .*from '.\/\w+\.js'.*$/gm,'').replace(/^export /gm,'')
+  .replace("()=>import('./signer.js')","null")
+const source = await read('web/app.js')
+const app = source.replace(/^import .*from '.\/\w+\.js'.*$/gm,'')
+  .replace(/async function api\(data\) \{[\s\S]*?\n\}/,
+    'async function api(data) { return queryWallet({address:state.address,...data},rpcClient()) }')
+const script = "(()=>{\n'use strict';\n"+chain+'\n'+ledger+'\n'+helpers+'\n'+app+'\n})()'
+new Script(script)
+if(/eth_sendTransaction|eth_requestAccounts|\bimport\s*\(/.test(script)) throw Error('Unexpected wallet access in standalone build')
+if(script.includes("fetch('/api/watch'")) throw Error('Standalone RPC adapter missing')
+const css=(await read('web/style.css')).replaceAll('/crystal.svg',await image('crystal'))
+const html=(await read('web/index.html')).replaceAll('/logo.svg',await image('logo'))
+  .replace('<link rel="stylesheet" href="/style.css">',()=>'<style>'+css+'</style>')
+  .replace('<script type="module" src="/app.js"></script>','')
+  .replace('</body>',()=>'<script>\n'+script+'\n</script></body>')
+await mkdir('outputs',{recursive:true})
+await writeFile('outputs/Ethertrail.html',html)
+console.log('Standalone wallet written to outputs/Ethertrail.html')
