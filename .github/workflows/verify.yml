@@ -1,0 +1,76 @@
+name: Verify Ethertrail
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      rpc:
+        description: Public archive endpoint (SEPOLIA_RPC_URL secret takes priority)
+        type: choice
+        options:
+          - https://ethereum-sepolia.rpc.subquery.network/public
+          - https://ethereum-sepolia-rpc.publicnode.com
+          - https://sepolia.gateway.tenderly.co
+          - https://sepolia.drpc.org
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: node --test
+      - run: node scripts/build.mjs
+      - run: node scripts/validate-artifact.mjs
+      - run: node scripts/standalone.mjs
+      - name: Prepare the watch-only demo
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: mkdir public && cp outputs/Ethertrail.html public/index.html
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: public
+
+  deploy:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: pages
+
+  verify-sepolia:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Verify the public transfer and SQLite restart
+        env:
+          SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL || inputs.rpc }}
+        run: |
+          node scripts/check-sepolia.mjs --reference > sepolia.json
+          cat sepolia.json
+          echo '### Sepolia restart evidence' >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' sepolia.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sepolia-restart
+          path: sepolia.json
+          if-no-files-found: error
